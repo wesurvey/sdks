@@ -319,10 +319,9 @@ SDK 源码在 **`packages/sdks/harmonyos/wesurvey`**（含 `oh-package.json5` �
 ```bash
 cd apps/wesurvey-web
 node build/cli.js test src/components/survey-app-sdk --runInBand
-node build/cli.js test src/routes/deliver/embedded/-components/__tests__/app-embed-snippets.test.ts --runInBand
 ```
 
-覆盖：golden 事件组包/解析、仅 `wesurvey_sdk=1` 才 notify、投放页五端 `WeSurvey.present` 片段。
+覆盖：golden 事件组包/解析、仅 `wesurvey_sdk=1` 才 notify。
 
 ### 4.2 iOS
 
@@ -556,7 +555,7 @@ http://example.com     → unsupported_scheme
 
 单测
 
-- [ ] H5 `survey-app-sdk` + `app-embed-snippets`（`--runInBand`）
+- [ ] H5 `survey-app-sdk`（`--runInBand`）
 - [ ] iOS `xcodebuild test -scheme WeSurvey`
 - [ ] Android `./gradlew :app-sdk:test`
 - [ ] Flutter `flutter test`
@@ -577,8 +576,6 @@ http://example.com     → unsupported_scheme
 | fixtures | `packages/sdks/protocol/fixtures/` |
 | 场景表 | 本文件第 7 节 |
 | H5 | `apps/wesurvey-web/src/components/survey-app-sdk/` |
-| 投放页片段 | `apps/wesurvey-web/src/routes/deliver/embedded/-components/app-embed-snippets.ts` |
-| 产品文档 | `packages/docs/docs/developer/wj-zh/sdk/app.mdx` |
 | iOS Example | `packages/sdks/ios/Examples/Host/` |
 | Android sample | `packages/sdks/android/sample/` |
 | Flutter example | `packages/sdks/flutter/example/` |

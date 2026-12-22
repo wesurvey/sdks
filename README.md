@@ -47,4 +47,3 @@ onEvent: loaded | submitted | dismissed | failed
 - Protocol specification: [protocol/README.md](./protocol/README.md) (with `schema.json`, `configuration.schema.json`, `errors.schema.json`, and `fixtures/`)
 - Adaptation guide for engineers & AI coding agents: [ADAPTATION_GUIDE.md](./ADAPTATION_GUIDE.md)
 - Setup, unit tests, launch guides, and manual test matrix: [TESTING.md](./TESTING.md)
-- Product docs: `packages/docs/docs/developer/wj-zh/sdk/app.mdx`

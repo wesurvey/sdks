@@ -47,4 +47,3 @@ onEvent: loaded | submitted | dismissed | failed
 - 协议规范：[protocol/README.zh-CN.md](./protocol/README.zh-CN.md)（含 `schema.json`、`configuration.schema.json`、`errors.schema.json` 与 `fixtures/`）
 - 面向工程师与 AI 的适配指南：[ADAPTATION_GUIDE.zh-CN.md](./ADAPTATION_GUIDE.zh-CN.md)
 - 环境安装、单测、启动与手测场景表：[TESTING.md](./TESTING.md)
-- 产品文档：`packages/docs/docs/developer/wj-zh/sdk/app.mdx`
