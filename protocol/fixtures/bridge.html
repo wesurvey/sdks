@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WeSurvey bridge fixture</title>
+  </head>
+  <body>
+    <p>契约页：向 WeSurvey 通道发送四类事件。</p>
+    <button id="loaded" type="button">loaded</button>
+    <button id="submitted" type="button">submitted</button>
+    <button id="dismissed" type="button">dismissed</button>
+    <button id="failed" type="button">failed</button>
+    <script>
+      function post(event) {
+        if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.WeSurvey) {
+          window.webkit.messageHandlers.WeSurvey.postMessage(event);
+          return;
+        }
+        if (window.WeSurvey && typeof window.WeSurvey.postMessage === 'function') {
+          window.WeSurvey.postMessage(JSON.stringify(event));
+          return;
+        }
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage(event, window.location.origin);
+        }
+      }
+      document.getElementById('loaded').onclick = function () {
+        post({ source: 'wesurvey', version: 1, type: 'loaded' });
+      };
+      document.getElementById('submitted').onclick = function () {
+        post({
+          source: 'wesurvey',
+          version: 1,
+          type: 'submitted',
+          payload: { answer_hash: 'ab12', auto_close: true },
+        });
+      };
+      document.getElementById('dismissed').onclick = function () {
+        post({ source: 'wesurvey', version: 1, type: 'dismissed', payload: { reason: 'user' } });
+      };
+      document.getElementById('failed').onclick = function () {
+        post({
+          source: 'wesurvey',
+          version: 1,
+          type: 'failed',
+          payload: { code: 'load_failed', message: 'navigation failed' },
+        });
+      };
+    </script>
+  </body>
+</html>

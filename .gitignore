@@ -1,0 +1,53 @@
+# OS / Editor
+.DS_Store
+*.log
+*.swp
+.idea/
+*.iml
+
+# iOS / SwiftPM / Xcode
+.swiftpm/
+.build/
+DerivedData/
+*.xcworkspace
+!**/project.xcworkspace/
+!**/project.xcworkspace/**
+# Must stay after the ! negations above so user state inside project.xcworkspace stays ignored.
+**/xcuserdata/
+*.xcuserstate
+
+# Android / Gradle / Kotlin
+.gradle/
+.kotlin/
+**/build/
+local.properties
+.cxx/
+captures/
+*.hprof
+
+# Flutter
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+# Library packages should not commit pubspec.lock (keep flutter/example/pubspec.lock).
+flutter/pubspec.lock
+
+# HarmonyOS
+oh_modules/
+.hvigor/
+.appanalyzer/
+oh-package-lock.json5
+BuildProfile.ets
+
+# React Native example
+react-native/example/node_modules/
+react-native/example/host/
+
+# Web SDK
+web/node_modules/
+web/dist/
+web/example/node_modules/
+web/example/dist/

@@ -1,0 +1,1 @@
+../../../ios/Sources/WeSurvey/WeSurveyConfiguration.swift

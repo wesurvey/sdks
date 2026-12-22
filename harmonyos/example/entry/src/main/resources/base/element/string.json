@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "WeSurvey example"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "WeSurvey example"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "WeSurvey example"
+    }
+  ]
+}

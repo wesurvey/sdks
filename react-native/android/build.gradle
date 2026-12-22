@@ -1,0 +1,41 @@
+apply plugin: "com.android.library"
+apply plugin: "org.jetbrains.kotlin.android"
+
+def localSdkSrcDir = new File(projectDir.canonicalFile, "../../android/app-sdk/src/main/java").canonicalFile
+def localConsumerRules = new File(projectDir.canonicalFile, "../../android/app-sdk/consumer-rules.pro").canonicalFile
+def forcePublished = (findProperty("wesurvey.usePublished")?.toString() ?: System.getenv("WESURVEY_USE_PUBLISHED_SDK")) == "true"
+def useLocalSdk = !forcePublished && localSdkSrcDir.exists()
+def useMavenLocal = (findProperty("wesurvey.useMavenLocal")?.toString() ?: System.getenv("WESURVEY_USE_MAVEN_LOCAL")) == "true"
+def nativeSdkGroup = findProperty("wesurvey.group")?.toString() ?: "cn.wesurvey"
+def nativeSdkVersion = "0.1.0"
+
+if (useMavenLocal) {
+    repositories {
+        mavenLocal()
+    }
+}
+
+android {
+    namespace = "cn.wesurvey.rn"
+    compileSdk = 34
+    defaultConfig {
+        minSdk = 21
+        if (useLocalSdk && localConsumerRules.exists()) {
+            consumerProguardFiles(localConsumerRules)
+        }
+    }
+    if (useLocalSdk) {
+        sourceSets {
+            // Resolve symlinks from node_modules/@wesurvey/react-native/android so the
+            // relative path points at packages/sdks/android/app-sdk instead of node_modules.
+            main.kotlin.srcDirs += [localSdkSrcDir]
+        }
+    }
+}
+
+dependencies {
+    implementation("com.facebook.react:react-android")
+    if (!useLocalSdk) {
+        implementation("${nativeSdkGroup}:app-sdk:${nativeSdkVersion}")
+    }
+}

@@ -1,0 +1,9 @@
+{
+  "source": "wesurvey",
+  "version": 1,
+  "type": "failed",
+  "payload": {
+    "code": "load_failed",
+    "message": "navigation failed"
+  }
+}

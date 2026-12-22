@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">WeSurvey Sample</string>
+    <string name="url_hint">https://…/s2/{sid}/{hash}/</string>
+    <string name="full_screen">fullScreen</string>
+    <string name="present">Present</string>
+    <string name="dismiss">Dismiss</string>
+    <string name="events_header">events:\n</string>
+</resources>

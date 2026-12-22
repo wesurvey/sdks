@@ -1,0 +1,39 @@
+{
+  "name": "@wesurvey/react-native",
+  "version": "0.1.0",
+  "description": "WeSurvey App embed SDK for React Native",
+  "main": "src/index.ts",
+  "license": "MIT",
+  "homepage": "https://github.com/wesurvey/wesurvey-react-native-sdk",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wesurvey/wesurvey-react-native-sdk.git"
+  },
+  "keywords": [
+    "wesurvey",
+    "survey",
+    "react-native",
+    "ios",
+    "android"
+  ],
+  "files": [
+    "src",
+    "!src/__tests__",
+    "android",
+    "!android/build",
+    "!android/.gradle",
+    "!android/.cxx",
+    "!android/.kotlin",
+    "ios",
+    "!ios/SDK",
+    "WeSurveyRn.podspec",
+    "react-native.config.js",
+    "LICENSE",
+    "README.md",
+    "README.zh-CN.md"
+  ],
+  "peerDependencies": {
+    "react": "*",
+    "react-native": ">=0.73.0"
+  }
+}

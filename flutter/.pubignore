@@ -1,0 +1,4 @@
+# Exclude monorepo-only local dev files from the published pub.dev package.
+example/
+test/
+ios/Classes/SDK/

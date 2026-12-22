@@ -1,0 +1,16 @@
+{
+  "name": "@wesurvey/app-sdk",
+  "version": "0.1.0",
+  "description": "WeSurvey App embed SDK for HarmonyOS",
+  "main": "Index.ets",
+  "author": "WeSurvey",
+  "license": "MIT",
+  "homepage": "https://github.com/wesurvey/wesurvey-harmonyos-sdk",
+  "repository": "https://github.com/wesurvey/wesurvey-harmonyos-sdk.git",
+  "keywords": [
+    "wesurvey",
+    "survey",
+    "webview",
+    "harmonyos"
+  ]
+}

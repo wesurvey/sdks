@@ -1,0 +1,50 @@
+{
+  "description": "Shared URL validation and idempotent wesurvey_sdk=1 query-appending test vectors.",
+  "cases": [
+    {
+      "name": "empty url",
+      "input": "",
+      "error": "invalid_url"
+    },
+    {
+      "name": "http scheme rejected",
+      "input": "http://example.com/s/abc",
+      "error": "unsupported_scheme"
+    },
+    {
+      "name": "file scheme rejected",
+      "input": "file:///etc/passwd",
+      "error": "unsupported_scheme"
+    },
+    {
+      "name": "javascript scheme rejected",
+      "input": "javascript:alert(1)",
+      "error": "unsupported_scheme"
+    },
+    {
+      "name": "https without query",
+      "input": "https://example.com/s/abc",
+      "expected": "https://example.com/s/abc?wesurvey_sdk=1"
+    },
+    {
+      "name": "https with existing query",
+      "input": "https://example.com/s/abc?a=1",
+      "expected": "https://example.com/s/abc?a=1&wesurvey_sdk=1"
+    },
+    {
+      "name": "idempotent when already set to 1",
+      "input": "https://example.com/s/abc?wesurvey_sdk=1",
+      "expected": "https://example.com/s/abc?wesurvey_sdk=1"
+    },
+    {
+      "name": "overwrites non-1 value",
+      "input": "https://example.com/s/abc?wesurvey_sdk=0&a=2",
+      "expected": "https://example.com/s/abc?a=2&wesurvey_sdk=1"
+    },
+    {
+      "name": "preserves fragment",
+      "input": "https://example.com/s/abc?a=1#top",
+      "expected": "https://example.com/s/abc?a=1&wesurvey_sdk=1#top"
+    }
+  ]
+}

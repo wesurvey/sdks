@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="wesurvey_window">#FFFFFFFF</color>
+    <color name="wesurvey_brand">#FF0F6BFF</color>
+    <color name="wesurvey_text">#FF222222</color>
+    <color name="wesurvey_hint">#FF888888</color>
+    <color name="wesurvey_field">#FFF4F6F9</color>
+</resources>

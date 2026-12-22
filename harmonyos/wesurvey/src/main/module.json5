@@ -1,0 +1,12 @@
+{
+  "module": {
+    "name": "wesurvey",
+    "type": "har",
+    "deviceTypes": ["phone", "tablet"],
+    "requestPermissions": [
+      {
+        "name": "ohos.permission.INTERNET"
+      }
+    ]
+  }
+}

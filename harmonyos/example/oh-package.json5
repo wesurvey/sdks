@@ -1,0 +1,9 @@
+{
+  "modelVersion": "5.0.0",
+  "name": "wesurvey_example",
+  "version": "1.0.0",
+  "description": "WeSurvey HarmonyOS example",
+  "license": "UNLICENSED",
+  "dependencies": {},
+  "devDependencies": {}
+}

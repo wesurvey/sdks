@@ -1,0 +1,52 @@
+{
+  "description": "Shared navigation allowlist test vectors.",
+  "surveyUrl": "https://survey.example.com/s/abc",
+  "extraAllowedHosts": ["Static.Example.COM"],
+  "cases": [
+    {
+      "name": "same survey host allowed",
+      "url": "https://survey.example.com/s/next",
+      "error": null
+    },
+    {
+      "name": "uppercase host matched case-insensitively",
+      "url": "https://SURVEY.EXAMPLE.COM/s/next",
+      "error": null
+    },
+    {
+      "name": "extra allowed host matched case-insensitively",
+      "url": "https://static.example.com/assets/app.js",
+      "error": null
+    },
+    {
+      "name": "about blank allowed",
+      "url": "about:blank",
+      "error": null
+    },
+    {
+      "name": "blob url allowed",
+      "url": "blob:https://survey.example.com/1234",
+      "error": null
+    },
+    {
+      "name": "http to allowed host rejected",
+      "url": "http://survey.example.com/s/next",
+      "error": "unsupported_scheme"
+    },
+    {
+      "name": "other https host rejected",
+      "url": "https://evil.example.org/phish",
+      "error": "host_not_allowed"
+    },
+    {
+      "name": "subdomain not implicitly allowed",
+      "url": "https://sub.survey.example.com/s/next",
+      "error": "host_not_allowed"
+    },
+    {
+      "name": "suffix spoof host rejected",
+      "url": "https://survey.example.com.evil.org/",
+      "error": "host_not_allowed"
+    }
+  ]
+}

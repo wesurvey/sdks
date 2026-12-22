@@ -1,0 +1,8 @@
+{
+  "source": "wesurvey",
+  "version": 1,
+  "type": "dismissed",
+  "payload": {
+    "reason": "user"
+  }
+}

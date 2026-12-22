@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wesurvey.dev/protocol/app-embed-event.json",
+  "title": "WeSurveyAppEmbedEvent",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["source", "version", "type"],
+  "properties": {
+    "source": { "const": "wesurvey" },
+    "version": { "const": 1 },
+    "type": {
+      "type": "string",
+      "enum": ["loaded", "submitted", "dismissed", "failed"]
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "answer_hash": { "type": "string" },
+        "auto_close": { "type": "boolean" },
+        "reason": {
+          "type": "string",
+          "enum": ["user", "submitted", "host", "error"]
+        },
+        "code": { "type": "string" },
+        "message": { "type": "string" }
+      }
+    }
+  }
+}

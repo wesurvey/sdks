@@ -1,0 +1,9 @@
+{
+  "source": "wesurvey",
+  "version": 1,
+  "type": "submitted",
+  "payload": {
+    "answer_hash": "ab12",
+    "auto_close": true
+  }
+}

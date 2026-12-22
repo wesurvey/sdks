@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wesurvey.dev/protocol/errors.schema.json",
+  "title": "WeSurveyAppEmbedErrorCode",
+  "description": "Standard snake_case error codes shared across all WeSurvey App embed SDKs.",
+  "type": "string",
+  "enum": [
+    "invalid_url",
+    "unsupported_scheme",
+    "host_not_allowed",
+    "already_presented",
+    "missing_presenter",
+    "load_failed"
+  ],
+  "x-delivery": {
+    "synchronous": [
+      "invalid_url",
+      "unsupported_scheme",
+      "already_presented",
+      "missing_presenter",
+      "load_failed"
+    ],
+    "event": [
+      "invalid_url",
+      "unsupported_scheme",
+      "host_not_allowed",
+      "load_failed"
+    ]
+  }
+}

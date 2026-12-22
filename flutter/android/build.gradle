@@ -1,0 +1,59 @@
+group = "cn.wesurvey.flutter"
+version = "0.1.0"
+
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath("com.android.tools.build:gradle:8.2.2")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:1.9.22")
+    }
+}
+
+apply plugin: "com.android.library"
+apply plugin: "org.jetbrains.kotlin.android"
+
+def localSdkSrcDir = new File(projectDir.canonicalFile, "../../android/app-sdk/src/main/java").canonicalFile
+def localConsumerRules = new File(projectDir.canonicalFile, "../../android/app-sdk/consumer-rules.pro").canonicalFile
+def forcePublished = (findProperty("wesurvey.usePublished")?.toString() ?: System.getenv("WESURVEY_USE_PUBLISHED_SDK")) == "true"
+def useLocalSdk = !forcePublished && localSdkSrcDir.exists()
+def useMavenLocal = (findProperty("wesurvey.useMavenLocal")?.toString() ?: System.getenv("WESURVEY_USE_MAVEN_LOCAL")) == "true"
+def nativeSdkGroup = findProperty("wesurvey.group")?.toString() ?: "cn.wesurvey"
+def nativeSdkVersion = "0.1.0"
+
+if (useMavenLocal) {
+    repositories {
+        mavenLocal()
+    }
+}
+
+android {
+    namespace = "cn.wesurvey.flutter"
+    compileSdk = 34
+    defaultConfig {
+        minSdk = 21
+        if (useLocalSdk && localConsumerRules.exists()) {
+            consumerProguardFiles(localConsumerRules)
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+    }
+    kotlinOptions {
+        jvmTarget = "1.8"
+    }
+    if (useLocalSdk) {
+        sourceSets {
+            main.kotlin.srcDirs += [localSdkSrcDir]
+        }
+    }
+}
+
+dependencies {
+    if (!useLocalSdk) {
+        implementation("${nativeSdkGroup}:app-sdk:${nativeSdkVersion}")
+    }
+}
